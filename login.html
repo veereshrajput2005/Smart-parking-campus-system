@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Parking — Login</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="login-page">
+        <div class="login-box">
+            <div class="login-logo">⬡ Smart Parking</div>
+            <h1>Welcome back</h1>
+            <p class="login-sub">Sign in to manage your parking slot</p>
+
+            <div class="form-group">
+                <label>Full Name</label>
+                <input id="name" type="text" placeholder="e.g. Arjun Sharma" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <select id="role">
+                    <option value="">Select your role</option>
+                    <option>Student</option>
+                    <option>Faculty</option>
+                    <option>Visitor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Vehicle Number</label>
+                <input id="vehicle" type="text" placeholder="e.g. UP63AB1111 or DL7C1234" autocomplete="off"
+                    oninput="this.value = this.value.toUpperCase(); detectRTO(this.value);">
+            </div>
+
+            <div class="form-group">
+                <label>City / RTO Region <span style="font-size:12px; color:#64748b;">(Auto detected)</span></label>
+                <input id="city" type="text" placeholder="Auto detected..." readonly
+                    style="background:#1f2937; color:#94a3b8; font-weight:500;">
+            </div>
+
+            <div class="form-group">
+                <label>Vehicle Type</label>
+                <select id="vehicleType">
+                    <option value="">Select vehicle type</option>
+                    <option value="Scooty">Scooty</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Car">Car</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveUserDetails()">
+                Continue to Dashboard →
+            </button>
+
+            <p class="text-muted" style="margin-top:20px; font-size:12px; text-align:center;">
+                Your data is stored on the server
+            </p>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
