@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="fillUserInfo(); loadParkingGrid(); loadLogs();">
+    <div class="container">
+
+        <!-- SIDEBAR -->
+        <div class="sidebar">
+            <div class="brand">⬡ Smart Parking <span>Campus System v2</span></div>
+            <ul>
+                <li><a href="dashboard.html" class="active"><span class="nav-icon">▦</span> Dashboard</a></li>
+                <li><a href="booking.html"><span class="nav-icon">＋</span> Book Slot</a></li>
+                <li><a href="confirmation.html"><span class="nav-icon">✓</span> My Booking</a></li>
+                <li><a href="admin.html"><span class="nav-icon">⚙</span> Admin</a></li>
+                <li><a href="reports.html"><span class="nav-icon">◈</span> Reports</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-name" id="sidebarName">Loading…</div>
+                <div class="user-role" id="sidebarRole">—</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()" style="width:100%; margin-top:10px;">Sign
+                    out</button>
+            </div>
+        </div>
+
+        <!-- MAIN -->
+        <div class="main">
+            <div class="header">
+                <div>
+                    <h1>Parking Dashboard</h1>
+                    <p class="subtitle">Live slot availability · <span id="liveTime"></span></p>
+                </div>
+                <div class="header-right">
+                    <div class="search-bar">
+                        <input type="number" id="searchSlot" placeholder="Find slot…" min="1" max="50"
+                            onkeydown="if(event.key==='Enter') findSlot()">
+                        <button class="btn btn-ghost" onclick="findSlot()">Find</button>
+                    </div>
+                    <button class="btn btn-ghost" onclick="toggleTheme()">◑ Theme</button>
+                </div>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat-card indigo">
+                    <div class="stat-label">Total Slots</div>
+                    <div class="stat-value" id="totalSlots">50</div>
+                    <div class="stat-sub">Campus parking capacity</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Available</div>
+                    <div class="stat-value" id="availableCount">—</div>
+                    <div class="stat-sub">Ready to book</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Booked</div>
+                    <div class="stat-value" id="bookedCount">—</div>
+                    <div class="stat-sub">Reserved by users</div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-label">Occupied</div>
+                    <div class="stat-value" id="occupiedCount">—</div>
+                    <div class="stat-sub">Vehicle present</div>
+                </div>
+                <div class="stat-card blue">
+                    <div class="stat-label">Reserved</div>
+                    <div class="stat-value" id="reservedCount">—</div>
+                    <div class="stat-sub">Admin-held slots</div>
+                </div>
+            </div>
+
+            <!-- USER QUICK INFO -->
+            <div class="stats" style="margin-bottom:0;">
+                <div class="stat-card">
+                    <div class="stat-label">Your Name</div>
+                    <div style="font-size:18px; font-weight:700; margin-top:6px;" id="displayName">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Role</div>
+                    <div style="margin-top:10px;" id="displayRole">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Vehicle Number</div>
+                    <div style="font-size:16px; font-weight:700; font-family:var(--mono); margin-top:8px;"
+                        id="displayVehicle">—</div>
+                </div>
+            </div>
+
+            <!-- GRID LEGEND -->
+            <div class="section-header" style="margin-top:32px;">
+                <span class="section-title">Live Parking Layout</span>
+                <button class="btn btn-primary btn-sm" onclick="location.href='booking.html'">＋ Book a Slot</button>
+            </div>
+
+            <div class="grid-legend">
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#10b981;"></div> Available (click to book)
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#ef4444;"></div> Booked
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#f59e0b;"></div> Occupied
+                </div>
+                <div class="legend-item">
+                    <div class="legend-dot" style="background:#3b82f6;"></div> Reserved
+                </div>
+            </div>
+
+            <div class="grid" id="parkingGrid"></div>
+
+            <!-- ACTIVITY LOG -->
+            <div class="section-header">
+                <span class="section-title">Recent Activity</span>
+            </div>
+            <div class="logs-box" id="logsContainer"></div>
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast"></div>
+
+    <script src="script.js"></script>
+    <script>
+        // Live clock
+        function updateClock() {
+            const el = document.getElementById('liveTime');
+            if (el) el.textContent = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Auto refresh grid every 10 seconds
+        setInterval(() => {
+            if (document.getElementById('parkingGrid')) loadParkingGrid();
+        }, 10000);
+    </script>
