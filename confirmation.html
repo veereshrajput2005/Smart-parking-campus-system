@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Booking Confirmed — Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="fillConfirmation();">
+    <div class="container">
+
+        <div class="sidebar">
+            <div class="brand">⬡ Smart Parking <span>Campus System v2</span></div>
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">▦</span> Dashboard</a></li>
+                <li><a href="booking.html"><span class="nav-icon">＋</span> Book Slot</a></li>
+                <li><a href="confirmation.html" class="active"><span class="nav-icon">✓</span> My Booking</a></li>
+                <li><a href="admin.html"><span class="nav-icon">⚙</span> Admin</a></li>
+                <li><a href="reports.html"><span class="nav-icon">◈</span> Reports</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-name" id="sidebarName">—</div>
+                <div class="user-role" id="sidebarRole">—</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()" style="width:100%; margin-top:10px;">Sign
+                    out</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="header">
+                <div>
+                    <h1>Booking Confirmed</h1>
+                    <p class="subtitle">Show the QR code at the entry gate for verification</p>
+                </div>
+                <button class="btn btn-ghost" onclick="toggleTheme()">◑ Theme</button>
+            </div>
+
+            <div class="qr-card">
+                <div
+                    style="display:inline-block; background:#10b981; color:white; padding:6px 14px; border-radius:99px; font-size:12px; font-weight:700; letter-spacing:0.06em; margin-bottom:20px;">
+                    ✓ SLOT SUCCESSFULLY BOOKED
+                </div>
+
+                <div id="qrcode"
+                    style="display:flex; justify-content:center; margin:20px 0; filter:var(--qr-filter, none);"></div>
+
+                <div class="booking-info">
+                    <div class="info-row">
+                        <span class="info-label">Booking ID</span>
+                        <span class="info-value text-mono" id="bookingId">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Name</span>
+                        <span class="info-value" id="confirmName">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Vehicle</span>
+                        <span class="info-value text-mono" id="confirmVehicle">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Slot Number</span>
+                        <span class="info-value" id="confirmSlot">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Zone</span>
+                        <span class="info-value" id="confirmZone">—</span>
+                    </div>
+                    <div class="info-row">
+                        <span class="info-label">Date</span>
+                        <span class="info-value" id="confirmDate">—</span>
+                    </div>
+                    <div class="info-row" style="border-bottom:none;">
+                        <span class="info-label">Time</span>
+                        <span class="info-value" id="confirmTime">—</span>
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:24px; justify-content:center; flex-wrap:wrap;">
+                    <button class="btn btn-ghost" onclick="window.print()">⎙ Print</button>
+                    <button class="btn btn-primary" onclick="location.href='dashboard.html'">Back to Dashboard</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Fix QR code color in light mode
+        function applyQrTheme() {
+            const isLight = document.body.classList.contains('light-mode');
+            document.documentElement.style.setProperty('--qr-filter', isLight ? 'none' : 'invert(1)');
+        }
+        // Patch toggleTheme to update QR
+        const _origToggle = toggleTheme;
+        window.toggleTheme = () => { _origToggle(); applyQrTheme(); };
+        applyQrTheme();
+    </script>
+</body>
+
+</html>
