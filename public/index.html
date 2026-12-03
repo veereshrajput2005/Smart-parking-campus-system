@@ -4,455 +4,68 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Smart Parking Dashboard</title>
-
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #4f46e5;
-            --success: #16a34a;
-            --danger: #dc2626;
-            --warning: #f59e0b;
-            --bg: #0f172a;
-            --card: rgba(255, 255, 255, 0.05);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Inter', sans-serif;
-        }
-
-        body {
-            background: var(--bg);
-            color: white;
-            display: flex;
-        }
-
-        .sidebar {
-            width: 240px;
-            height: 100vh;
-            background: #111827;
-            padding: 20px;
-            position: fixed;
-        }
-
-        .sidebar h2 {
-            margin-bottom: 40px;
-            color: var(--primary);
-        }
-
-        .sidebar ul {
-            list-style: none;
-        }
-
-        .sidebar ul li {
-            padding: 12px 0;
-            cursor: pointer;
-            color: #9ca3af;
-        }
-
-        .sidebar ul li:hover {
-            color: white;
-        }
-
-        .main {
-            margin-left: 240px;
-            padding: 30px;
-            width: 100%;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 30px;
-        }
-
-        .stats {
-            display: flex;
-            gap: 20px;
-        }
-
-        .card {
-            background: var(--card);
-            padding: 20px;
-            border-radius: 12px;
-            backdrop-filter: blur(10px);
-            min-width: 180px;
-        }
-
-        .card h3 {
-            font-size: 14px;
-            color: #9ca3af;
-        }
-
-        .card p {
-            font-size: 24px;
-            font-weight: 600;
-        }
-
-        .controls {
-            margin-top: 10px;
-            display: flex;
-            gap: 10px;
-        }
-
-        .controls input {
-            padding: 8px;
-            border-radius: 6px;
-            border: none;
-        }
-
-        .controls button {
-            padding: 8px 12px;
-            background: var(--primary);
-            border: none;
-            color: white;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
-            gap: 15px;
-        }
-
-        .slot {
-            height: 80px;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            border-radius: 10px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: 0.3s;
-        }
-
-        .available {
-            background: var(--success);
-        }
-
-        .booked {
-            background: var(--danger);
-        }
-
-        .occupied {
-            background: var(--warning);
-        }
-
-        .selected {
-            outline: 3px solid white;
-        }
-
-        .modal {
-            position: fixed;
-            inset: 0;
-            background: rgba(0, 0, 0, 0.6);
-            display: none;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .modal-content {
-            background: #1f2937;
-            padding: 30px;
-            border-radius: 12px;
-            width: 350px;
-        }
-
-        .modal-content input {
-            width: 100%;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 6px;
-            border: none;
-        }
-
-        .modal-content button {
-            width: 100%;
-            padding: 10px;
-            background: var(--primary);
-            border: none;
-            color: white;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-
-        .logs {
-            background: #1f2937;
-            padding: 15px;
-            border-radius: 10px;
-            max-height: 200px;
-            overflow: auto;
-        }
-    </style>
+    <title>Smart Parking — Login</title>
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
+    <div class="login-page">
+        <div class="login-box">
+            <div class="login-logo">⬡ Smart Parking</div>
+            <h1>Welcome back</h1>
+            <p class="login-sub">Sign in to manage your parking slot</p>
 
-    <div class="sidebar">
-        <h2>Smart Parking</h2>
-        <ul>
-            <li>Dashboard</li>
-            <li>Bookings</li>
-            <li>Entry Logs</li>
-            <li>Reports</li>
-            <li>Settings</li>
-        </ul>
+            <div class="form-group">
+                <label>Full Name</label>
+                <input id="name" type="text" placeholder="e.g. Arjun Sharma" autocomplete="name">
+            </div>
+
+            <div class="form-group">
+                <label>Role</label>
+                <select id="role">
+                    <option value="">Select your role</option>
+                    <option>Student</option>
+                    <option>Faculty</option>
+                    <option>Visitor</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Vehicle Number</label>
+                <input id="vehicle" type="text" placeholder="e.g. UP63AB1111 or DL7C1234" autocomplete="off"
+                    oninput="this.value = this.value.toUpperCase(); detectRTO(this.value);">
+            </div>
+
+            <div class="form-group">
+                <label>City / RTO Region <span style="font-size:12px; color:#64748b;">(Auto detected)</span></label>
+                <input id="city" type="text" placeholder="Auto detected..." readonly
+                    style="background:#1f2937; color:#94a3b8; font-weight:500;">
+            </div>
+
+            <div class="form-group">
+                <label>Vehicle Type</label>
+                <select id="vehicleType">
+                    <option value="">Select vehicle type</option>
+                    <option value="Scooty">Scooty</option>
+                    <option value="Bike">Bike</option>
+                    <option value="Car">Car</option>
+                    <option value="SUV">SUV</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+
+            <button class="btn btn-primary" onclick="saveUserDetails()">
+                Continue to Dashboard →
+            </button>
+
+            <p class="text-muted" style="margin-top:20px; font-size:12px; text-align:center;">
+                Your data is stored on the server
+            </p>
+        </div>
     </div>
 
-    <div class="main">
-
-        <div class="header">
-            <h1>Parking Management Dashboard</h1>
-
-            <div class="controls">
-                <input type="number" id="searchSlot" placeholder="Search Slot">
-                <button onclick="findSlot()">Find</button>
-                <button onclick="toggleTheme()">Toggle Theme</button>
-            </div>
-
-        </div>
-
-        <div class="stats">
-
-            <div class="card">
-                <h3>Total Slots</h3>
-                <p id="totalSlots">0</p>
-            </div>
-
-            <div class="card">
-                <h3>Available</h3>
-                <p id="availableCount">0</p>
-            </div>
-
-            <div class="card">
-                <h3>Booked</h3>
-                <p id="bookedCount">0</p>
-            </div>
-
-            <div class="card">
-                <h3>Occupied</h3>
-                <p id="occupiedCount">0</p>
-            </div>
-
-        </div>
-
-        <h2 style="margin:30px 0 15px;">Parking Layout</h2>
-
-        <div class="grid" id="parkingGrid"></div>
-
-        <h2 style="margin:30px 0 15px;">Booking Logs</h2>
-
-        <div class="logs" id="logs"></div>
-
-    </div>
-
-    <div class="modal" id="bookingModal">
-
-        <div class="modal-content">
-
-            <h3>Book Slot <span id="slotNumber"></span></h3>
-
-            <input type="text" id="userName" placeholder="Full Name">
-
-            <input type="text" id="vehicleNumber" placeholder="Vehicle Number">
-
-            <button onclick="confirmBooking()">Confirm Booking</button>
-
-        </div>
-
-    </div>
-
-    <script>
-
-        const totalSlots = 40
-        const grid = document.getElementById("parkingGrid")
-        const modal = document.getElementById("bookingModal")
-        const slotNumberDisplay = document.getElementById("slotNumber")
-
-        let selectedSlot = null
-        let logs = []
-        let slots = []
-
-        function initializeSlots() {
-
-            for (let i = 1; i <= totalSlots; i++) {
-
-                let status = "available"
-
-                if (i % 7 === 0) status = "booked"
-                if (i % 11 === 0) status = "occupied"
-
-                slots.push({ id: i, status })
-
-            }
-
-            renderSlots()
-
-        }
-
-        function renderSlots() {
-
-            grid.innerHTML = ""
-
-            slots.forEach(slot => {
-
-                const div = document.createElement("div")
-
-                div.className = `slot ${slot.status}`
-
-                div.innerText = slot.id
-
-                if (slot.status === "available") {
-                    div.onclick = () => openModal(slot.id)
-                }
-                else {
-                    div.onclick = () => releaseSlot(slot.id)
-                }
-
-                grid.appendChild(div)
-
-            })
-
-            updateStats()
-
-        }
-
-        function updateStats() {
-
-            document.getElementById("totalSlots").innerText = totalSlots
-
-            document.getElementById("availableCount").innerText =
-                slots.filter(s => s.status === "available").length
-
-            document.getElementById("bookedCount").innerText =
-                slots.filter(s => s.status === "booked").length
-
-            document.getElementById("occupiedCount").innerText =
-                slots.filter(s => s.status === "occupied").length
-
-        }
-
-        function openModal(id) {
-
-            selectedSlot = id
-
-            slotNumberDisplay.innerText = id
-
-            modal.style.display = "flex"
-
-        }
-
-        function confirmBooking() {
-
-            const name = document.getElementById("userName").value
-
-            const vehicle = document.getElementById("vehicleNumber").value
-
-            if (!name || !vehicle) {
-
-                alert("Fill all details")
-
-                return
-
-            }
-
-            const slot = slots.find(s => s.id === selectedSlot)
-
-            slot.status = "booked"
-
-            const time = new Date().toLocaleTimeString()
-
-            logs.push(`Slot ${selectedSlot} | ${name} | ${vehicle} | ${time}`)
-
-            updateLogs()
-
-            modal.style.display = "none"
-
-            document.getElementById("userName").value = ""
-            document.getElementById("vehicleNumber").value = ""
-
-            renderSlots()
-
-        }
-
-        function releaseSlot(id) {
-
-            if (!confirm(`Release slot ${id}?`)) return
-
-            const slot = slots.find(s => s.id === id)
-
-            slot.status = "available"
-
-            renderSlots()
-
-        }
-
-        function updateLogs() {
-
-            const logDiv = document.getElementById("logs")
-
-            logDiv.innerHTML = logs.map(l => `<p>${l}</p>`).join("")
-
-        }
-
-        function findSlot() {
-
-            const num = document.getElementById("searchSlot").value
-
-            const elements = document.querySelectorAll(".slot")
-
-            elements.forEach(el => {
-
-                if (el.innerText == num) {
-
-                    el.classList.add("selected")
-
-                    el.scrollIntoView({ behavior: "smooth", block: "center" })
-
-                }
-
-                else {
-
-                    el.classList.remove("selected")
-
-                }
-
-            })
-
-        }
-
-        function toggleTheme() {
-
-            const root = document.documentElement
-
-            if (root.style.getPropertyValue('--bg') === '#ffffff') {
-
-                root.style.setProperty('--bg', '#0f172a')
-                root.style.setProperty('--card', 'rgba(255,255,255,0.05)')
-                document.body.style.color = "white"
-
-            }
-
-            else {
-
-                root.style.setProperty('--bg', '#ffffff')
-                root.style.setProperty('--card', '#f3f4f6')
-                document.body.style.color = "black"
-
-            }
-
-        }
-
-        initializeSlots()
-
-    </script>
-
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
 </body>
 
 </html>
