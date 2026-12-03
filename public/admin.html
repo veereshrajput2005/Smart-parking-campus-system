@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel — Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="loadAdminData();">
+    <div class="container">
+
+        <div class="sidebar">
+            <div class="brand">⬡ Smart Parking <span>Campus System v2</span></div>
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">▦</span> Dashboard</a></li>
+                <li><a href="booking.html"><span class="nav-icon">＋</span> Book Slot</a></li>
+                <li><a href="confirmation.html"><span class="nav-icon">✓</span> My Booking</a></li>
+                <li><a href="admin.html" class="active"><span class="nav-icon">⚙</span> Admin</a></li>
+                <li><a href="reports.html"><span class="nav-icon">◈</span> Reports</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-name" id="sidebarName">—</div>
+                <div class="user-role" id="sidebarRole">—</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()" style="width:100%; margin-top:10px;">Sign
+                    out</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="header">
+                <div>
+                    <h1>Admin Panel</h1>
+                    <p class="subtitle">Manage all bookings and parking slots</p>
+                </div>
+                <div class="header-right">
+                    <button class="btn btn-ghost" onclick="loadAdminData()">↻ Refresh</button>
+                    <button class="btn btn-danger" onclick="adminResetAll()">Reset All Slots</button>
+                    <button class="btn btn-ghost" onclick="toggleTheme()">◑ Theme</button>
+                </div>
+            </div>
+
+            <!-- ADMIN STATS -->
+            <div class="stats">
+                <div class="stat-card indigo">
+                    <div class="stat-label">Total Slots</div>
+                    <div class="stat-value" id="adminTotal">—</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Available</div>
+                    <div class="stat-value" id="adminAvailable">—</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Booked</div>
+                    <div class="stat-value" id="adminBooked">—</div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-label">Occupied</div>
+                    <div class="stat-value" id="adminOccupied">—</div>
+                </div>
+            </div>
+
+            <!-- BOOKINGS TABLE -->
+            <div class="section-header">
+                <span class="section-title">Active Bookings</span>
+                <span class="section-sub" id="bookingCount">—</span>
+            </div>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Vehicle</th>
+                            <th>Slot</th>
+                            <th>Zone</th>
+                            <th>Date & Time</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="adminTable"></tbody>
+                </table>
+            </div>
+
+            <!-- ACTIVITY LOG -->
+            <div class="section-header" style="margin-top:32px;">
+                <span class="section-title">System Activity Log</span>
+                <button class="btn btn-ghost btn-sm" onclick="clearLogs()">Clear</button>
+            </div>
+            <div class="logs-box" id="logsContainer"></div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+    <script>
+        // Clear logs is now handled in the new script.js
+        async function clearLogs() {
+            if (!confirm('Clear all activity logs?')) return;
+            // Function already defined in script.js
+        }
+    </script>
+</body>
+
+</html>
