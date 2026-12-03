@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reports — Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="loadReports();">
+    <div class="container">
+
+        <div class="sidebar">
+            <div class="brand">⬡ Smart Parking <span>Campus System v2</span></div>
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">▦</span> Dashboard</a></li>
+                <li><a href="booking.html"><span class="nav-icon">＋</span> Book Slot</a></li>
+                <li><a href="confirmation.html"><span class="nav-icon">✓</span> My Booking</a></li>
+                <li><a href="admin.html"><span class="nav-icon">⚙</span> Admin</a></li>
+                <li><a href="reports.html" class="active"><span class="nav-icon">◈</span> Reports</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-name" id="sidebarName">—</div>
+                <div class="user-role" id="sidebarRole">—</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()" style="width:100%; margin-top:10px;">Sign
+                    out</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="header">
+                <div>
+                    <h1>Parking Reports</h1>
+                    <p class="subtitle">Analytics and usage statistics</p>
+                </div>
+                <button class="btn btn-ghost" onclick="toggleTheme()">◑ Theme</button>
+            </div>
+
+            <!-- STATS -->
+            <div class="stats">
+                <div class="stat-card green">
+                    <div class="stat-label">Current Occupancy</div>
+                    <div class="stat-value" id="rptOccupancy">—</div>
+                    <div class="stat-sub">of total capacity</div>
+                </div>
+                <div class="stat-card red">
+                    <div class="stat-label">Booked Slots</div>
+                    <div class="stat-value" id="rptBooked">—</div>
+                </div>
+                <div class="stat-card green">
+                    <div class="stat-label">Available Slots</div>
+                    <div class="stat-value" id="rptAvailable">—</div>
+                </div>
+                <div class="stat-card amber">
+                    <div class="stat-label">Occupied Slots</div>
+                    <div class="stat-value" id="rptOccupied">—</div>
+                </div>
+            </div>
+
+            <!-- ZONE CHART -->
+            <div class="section-header">
+                <span class="section-title">Bookings by Zone</span>
+            </div>
+
+            <div class="logs-box" style="max-height:none; padding:24px;">
+                <div class="bar-chart" id="zoneChart">
+                    <p class="text-muted">No bookings yet</p>
+                </div>
+            </div>
+
+            <!-- PEAK HOURS & INSIGHTS -->
+            <div class="section-header" style="margin-top:28px;">
+                <span class="section-title">System Insights</span>
+            </div>
+
+            <div class="logs-box" style="max-height:none;">
+                <div class="log-entry">
+                    <span style="font-size:16px;">⏰</span>
+                    <div>
+                        <strong>Peak Hours</strong>
+                        <div class="text-muted" style="margin-top:2px;">Parking demand is highest during 9 AM – 11 AM
+                            lecture hours.</div>
+                    </div>
+                </div>
+                <div class="log-entry">
+                    <span style="font-size:16px;">🏫</span>
+                    <div>
+                        <strong>Student Zone</strong>
+                        <div class="text-muted" style="margin-top:2px;">Most frequently used zone on campus.</div>
+                    </div>
+                </div>
+                <div class="log-entry">
+                    <span style="font-size:16px;">🚗</span>
+                    <div>
+                        <strong>Visitor Zone</strong>
+                        <div class="text-muted" style="margin-top:2px;">Remains underutilized on regular weekdays.</div>
+                    </div>
+                </div>
+                <div class="log-entry" style="border-bottom:none;">
+                    <span style="font-size:16px;">✅</span>
+                    <div>
+                        <strong>Zone-Based Allotment</strong>
+                        <div class="text-muted" style="margin-top:2px;">Improves parking discipline and reduces
+                            congestion.</div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+    <script>
+        // Sidebar name fill
+        document.addEventListener('DOMContentLoaded', () => {
+            const sn = document.getElementById('sidebarName');
+            const sr = document.getElementById('sidebarRole');
+            if (sn) sn.textContent = localStorage.getItem('userName') || '—';
+            if (sr) sr.textContent = localStorage.getItem('userRole') || '—';
+        });
+    </script>
+</body>
+
+</html>
