@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Slot — Smart Parking</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body onload="initBookingPage();">
+    <div class="container">
+
+        <div class="sidebar">
+            <div class="brand">⬡ Smart Parking <span>Campus System v2</span></div>
+            <ul>
+                <li><a href="dashboard.html"><span class="nav-icon">▦</span> Dashboard</a></li>
+                <li><a href="booking.html" class="active"><span class="nav-icon">＋</span> Book Slot</a></li>
+                <li><a href="confirmation.html"><span class="nav-icon">✓</span> My Booking</a></li>
+                <li><a href="admin.html"><span class="nav-icon">⚙</span> Admin</a></li>
+                <li><a href="reports.html"><span class="nav-icon">◈</span> Reports</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <div class="user-name" id="sidebarName">—</div>
+                <div class="user-role" id="sidebarRole">—</div>
+                <button class="btn btn-ghost btn-sm" onclick="logout()" style="width:100%; margin-top:10px;">Sign
+                    out</button>
+            </div>
+        </div>
+
+        <div class="main">
+            <div class="header">
+                <div>
+                    <h1>Book a Parking Slot</h1>
+                    <p class="subtitle">Available slots are highlighted in green on the dashboard</p>
+                </div>
+                <button class="btn btn-ghost" onclick="toggleTheme()">◑ Theme</button>
+            </div>
+
+            <!-- WHO IS BOOKING -->
+            <div class="stats" style="margin-bottom:24px;">
+                <div class="stat-card">
+                    <div class="stat-label">Booking For</div>
+                    <div style="font-size:17px; font-weight:700; margin-top:8px;" id="bookingUserName">—</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-label">Vehicle</div>
+                    <div style="font-size:17px; font-weight:700; font-family:var(--mono); margin-top:8px;"
+                        id="bookingVehicle">—</div>
+                </div>
+            </div>
+
+            <div class="form-box">
+                <h2 style="font-size:17px; margin-bottom:22px; color:var(--muted);">Booking Details</h2>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Preferred Slot</label>
+                        <select id="slot">
+                            <option value="">Select slot number</option>
+                            <!-- Options populated by JS (marks unavailable ones) -->
+                            <script>
+                                for (let i = 1; i <= 50; i++) document.write(`<option value="${i}">${i}</option>`);
+                            </script>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Parking Zone</label>
+                        <select id="zone">
+                            <option value="">Select zone</option>
+                            <option>Student Zone</option>
+                            <option>Faculty Zone</option>
+                            <option>Visitor Zone</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="form-group">
+                        <label>Date</label>
+                        <input type="date" id="date">
+                    </div>
+                    <div class="form-group">
+                        <label>Time</label>
+                        <input type="time" id="time">
+                    </div>
+                </div>
+
+                <div style="display:flex; gap:10px; margin-top:8px;">
+                    <button class="btn btn-primary" onclick="bookSlot()"
+                        style="flex:1; justify-content:center; padding:13px;">
+                        Confirm Booking →
+                    </button>
+                    <button class="btn btn-ghost" onclick="location.href='dashboard.html'">
+                        Cancel
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="toast"></div>
+    <script src="script.js"></script>
+</body>
+
+</html>
